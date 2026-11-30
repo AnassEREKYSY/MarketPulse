@@ -8,12 +8,14 @@ export interface BarItem { label: string; value: number; display: string; sub?: 
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
-    <ul class="space-y-2">
-      @for (it of items(); track it.label) {
+    <ul class="space-y-2.5">
+      @for (it of items(); track it.label; let i = $index) {
         <li class="group grid grid-cols-[minmax(0,var(--lw))_1fr_auto] items-center gap-3 text-[13px]" [style.--lw]="labelWidth()" [attr.title]="it.label + ': ' + it.display + (it.sub ? ' (' + it.sub + ')' : '')">
           <span class="truncate text-ink-muted group-hover:text-ink">{{ it.label }}</span>
-          <span class="relative h-2 rounded-r-[4px] bg-line/[0.05]">
-            <span class="absolute inset-y-0 left-0 rounded-r-[4px] bg-accent transition-[width] duration-500 group-hover:bg-accent-hover" [style.width.%]="width(it.value)"></span>
+          <span class="relative h-1.5 rounded-full bg-line/[0.06]">
+            <span class="bar-h grow-x absolute inset-y-0 left-0 rounded-full transition-[width,filter] duration-500 group-hover:brightness-125" [style.width.%]="width(it.value)" [style.animation-delay.ms]="i * 40">
+              <span class="glow-dot absolute -right-0.5 top-1/2 h-2 w-2 -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100"></span>
+            </span>
           </span>
           <span class="num min-w-[3.5rem] text-right text-[12px] text-ink">{{ it.display }}@if (it.sub) { <span class="ml-1 text-ink-faint">{{ it.sub }}</span> }</span>
         </li>

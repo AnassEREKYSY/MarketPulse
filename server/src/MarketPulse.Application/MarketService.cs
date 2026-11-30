@@ -92,16 +92,21 @@ public sealed class MarketService(IJobMarket market, ICache cache)
         var page2 = Optional(Search(new(c.Code, what, where, 2, Sample), ct), new SearchPage(0, null, []));
         var histogram = Optional(Histogram(c.Code, what, where, ct), []);
         var companies = Optional(Companies(c.Code, what, where, ct), []);
+
+        // Salary history only exists per category: use the category most of the first page's ads belong to.
+        // It starts as soon as page 1 is in, alongside the other calls, instead of after all of them.
+        var categoryTask = page1.ContinueWith(t => t.Result.Jobs.Where(j => j.CategoryTag is not null).GroupBy(j => j.CategoryTag!)
+            .OrderByDescending(g => g.Count()).FirstOrDefault(), ct, TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default);
+        var historyTask = categoryTask.ContinueWith(t => t.Result is null ? Task.FromResult(new List<MonthValue>()) :
+            Optional(Cached($"history:{c.Code}:{t.Result.Key}:{Key(where)}", HistoryTtl,
+                x => market.SalaryHistoryAsync(c.Code, t.Result.Key, where, 12, x), ct), []), ct,
+            TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default).Unwrap();
         await Task.WhenAll(page1, page2, histogram, companies);
+        var category = await categoryTask;
+        var history = await historyTask;
 
         var sample = page1.Result.Jobs.Concat(page2.Result.Jobs).DistinctBy(j => j.Id).ToList();
         var paid = sample.Where(j => j.Salary is not null).ToList();
-
-        // Salary history only exists per category: use the category most of these ads belong to.
-        var category = sample.Where(j => j.CategoryTag is not null).GroupBy(j => j.CategoryTag!)
-            .OrderByDescending(g => g.Count()).FirstOrDefault();
-        var history = category is null ? [] : await Optional(Cached($"history:{c.Code}:{category.Key}:{Key(where)}", HistoryTtl,
-            t => market.SalaryHistoryAsync(c.Code, category.Key, where, 12, t), ct), []);
 
         return new SalariesDto(c.Code, c.Currency, what, where,
             Summary(page1.Result.MeanSalary, histogram.Result, paid), histogram.Result,

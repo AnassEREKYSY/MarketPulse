@@ -19,7 +19,7 @@ const KEYS: (keyof JobFilters)[] = ['sort', 'maxDaysOld', 'contract', 'time', 'w
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="text-2xs font-medium uppercase tracking-[0.1em] text-accent">Jobs</p>
+      <p class="eyebrow">Jobs</p>
       <h1 class="h1 mt-1">{{ state.scope().what || 'All jobs' }}<span class="text-ink-faint"> · {{ place() }}</span></h1>
 
       <!-- Filters: one row above the results (folded behind a button on phones) -->

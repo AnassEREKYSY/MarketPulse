@@ -1,31 +1,33 @@
 # MarketPulse design
 
-Terminal dark: a market-data screen that stays calm. Near-black surfaces, numbers in a monospaced face, one electric-blue accent for data and actions.
+Deep-space dark, futuristic but calm: near-black backdrop with two soft nebula glows and a fading grid, glass panels, a cyan → violet signal for data and actions, numbers in a monospaced face.
 
 ## Tokens (`src/styles.scss`, mapped in `tailwind.config.js`)
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `bg` | `#090A0C` | Page |
-| `surface` | `#101216` | Panels |
-| `raised` | `#181B20` | Hover rows, tooltips, skeletons |
-| `line` | `#E6E9EE` at 6 to 14% | Borders, grid lines |
-| `ink` | `#E6E9EE` | Main text |
-| `ink-muted` | `#98A0AB` | Secondary text |
-| `ink-faint` | `#626A75` | Labels, hints, axis text |
-| `accent` | `#4D8DFF` | Bars, lines, primary button, selected chips |
-| `up` / `down` | `#3DD68C` / `#FF6B6B` | Year-over-year change and errors only, always with ▲ ▼ or an icon |
+| `bg` | `#05070D` | Page (with ambient glows + grid in `body::before/::after`) |
+| `surface` | `#0C101C` at 70% + backdrop blur | Glass panels |
+| `raised` | `#161C2E` | Hover rows, tooltips, skeletons |
+| `line` | `#AAC3FF` at 6 to 14% | Borders, grid lines |
+| `ink` / `ink-muted` / `ink-faint` | `#ECF2FF` / `#98A4C2` / `#687494` | Text levels |
+| `accent` | `#22D3EE` cyan | Data marks, focus, primary actions |
+| `accent-2` | `#A78BFA` violet | Second stop of every gradient (bars, lines, buttons) |
+| `up` / `down` | `#34E6A0` / `#FF6B81` | Change, live state and errors only, always with ▲ ▼ or an icon |
 
-Type: Inter Variable for text; JetBrains Mono Variable (`.num`) for every number so columns line up. Section titles are small uppercase labels.
+Type: Inter Variable for text; JetBrains Mono Variable (`.num`) for every number. Section titles are small uppercase labels; page titles are a white → cyan gradient with a cyan "eyebrow" above.
+
+Panels: 16px radius, hairline border, a cyan → violet edge light on top (`.panel::before`), rise-in animation. All motion is off under `prefers-reduced-motion`.
 
 ## Charts
 
-All charts use the single accent hue (validated: it passes lightness, chroma and 3:1 contrast on the `#101216` surface). Identity is carried by text labels, never by colour, so comparisons of several skills or countries are rows with names instead of coloured series.
+One series = one gradient (violet → cyan) with a soft glow (`.bar-on`, `.bar-h`). Identity is carried by text labels, never by colour.
 
-- **Bar list**: label, bar, value. Rounded data end, track behind the bar.
-- **Histogram**: bars with 2px gaps and rounded tops; the middle 50% is full accent, the rest a lighter step; a dashed median line with its value.
-- **Line**: 2px line with a faint area, crosshair and tooltip on hover, axis text in HTML so it never stretches.
-- **Range plot**: thin line for the 10th–90th percentile, bar for the middle 50%, white tick for the median, all on one shared scale.
+- **Bar list**: label, thin rounded track, gradient bar that grows in, value; a glowing tip on hover.
+- **Histogram**: gradient bars with 3px gaps that grow in left to right; the middle 50% is lit, the rest is a dim cyan; dashed grid; a glowing median line with a pill label.
+- **Line**: gradient stroke with a wide faint halo, gradient area, pulsing dot on the latest value, glass tooltip.
+- **Range plot**: faint 10th–90th line, gradient bar for the middle 50%, glowing white tick for the median, one shared scale.
+- **Ring**: 0–100 gauge in stat cards (remote share).
 - Histogram and salary history have a Table toggle; every chart has a text label for screen readers.
 
 ## Layout
