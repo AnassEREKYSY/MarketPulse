@@ -13,10 +13,11 @@ public sealed class QuotaGuard(AdzunaOptions options, TimeProvider clock)
     private DateOnly _day;
     private int _today;
     private DateTimeOffset _coolUntil;
-    // At most 2 provider calls at once, spaced out: a screen fires several calls and Adzuna rejects bursts.
-    private readonly SemaphoreSlim _lane = new(2, 2);
+    // At most 3 provider calls at once, spaced out: a screen fires several calls and Adzuna rejects bursts.
+    // (The per-minute guard and the 429 cool-down still protect the key; 3 lanes cut screen load time by about a third.)
+    private readonly SemaphoreSlim _lane = new(3, 3);
     private DateTimeOffset _lastCall;
-    private static readonly TimeSpan Spacing = TimeSpan.FromMilliseconds(350);
+    private static readonly TimeSpan Spacing = TimeSpan.FromMilliseconds(250);
 
     public int UsedToday { get { lock (_gate) { Roll(clock.GetUtcNow()); return _today; } } }
     public int DailyLimit => options.DailyLimit;

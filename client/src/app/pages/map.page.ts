@@ -14,7 +14,7 @@ import { PanelComponent, StateComponent } from '../shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="text-2xs font-medium uppercase tracking-[0.1em] text-accent">Map</p>
+      <p class="eyebrow">Map</p>
       <h1 class="h1 mt-1">Where the {{ state.scope().what || '' }} jobs are<span class="text-ink-faint"> · {{ state.country()?.name ?? '' }}</span></h1>
 
       @if (data.error()) {
@@ -71,7 +71,7 @@ export class MapPage implements OnDestroy {
     const max = Math.max(1, ...d.points.map(p => p.count));
     for (const p of d.points) {
       Lf.circleMarker([p.latitude, p.longitude], {
-        radius: 5 + Math.sqrt(p.count / max) * 20, color: '#101216', weight: 2, fillColor: '#4D8DFF', fillOpacity: 0.55,
+        radius: 5 + Math.sqrt(p.count / max) * 20, color: '#22D3EE', weight: 1.5, opacity: 0.9, fillColor: '#22D3EE', fillOpacity: 0.28,
       }).bindTooltip(`<b>${esc(p.name)}</b><br>${p.count} ads${p.medianSalary ? ' · median ' + money(p.medianSalary, d.currency) : ''}`, { direction: 'top' })
         .addTo(this.layer);
     }

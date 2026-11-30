@@ -12,7 +12,7 @@ const SENIORITY: Record<string, string> = { Junior: 'Junior', Mid: 'Mid-level', 
   host: { class: 'block' },
   template: `
     @let j = job();
-    <article class="group flex gap-4 border-b border-line/[0.06] px-4 py-3.5 transition-colors last:border-0 hover:bg-raised/60">
+    <article class="group flex gap-4 border-b border-line/[0.06] px-4 py-3.5 transition-colors last:border-0 hover:bg-gradient-to-r hover:from-accent/[0.06] hover:to-transparent">
       <div class="min-w-0 flex-1">
         <h3 class="text-[14px] font-medium leading-snug">
           <a [href]="j.url" target="_blank" rel="noopener noreferrer" class="hover:text-accent-hover focus-visible:text-accent-hover">{{ j.title }}<span class="sr-only"> (opens the ad on Adzuna)</span></a>

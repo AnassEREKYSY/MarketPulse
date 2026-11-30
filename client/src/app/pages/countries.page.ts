@@ -16,7 +16,7 @@ const DEFAULT = ['fr', 'gb', 'de', 'nl', 'us', 'ca'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="text-2xs font-medium uppercase tracking-[0.1em] text-accent">Countries</p>
+      <p class="eyebrow">Countries</p>
       <h1 class="h1 mt-1">Where is {{ state.scope().what || 'the market' }} strongest?</h1>
       <p class="mt-1 text-[13px] text-ink-muted">Pick 2 to 6 of the 19 markets Adzuna covers. Salaries are converted to euros to compare them.</p>
 

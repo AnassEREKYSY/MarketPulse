@@ -19,7 +19,7 @@ const PRESETS = [['.NET', 'Java', 'Node.js', 'Python'], ['React', 'Angular', 'Vu
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="text-2xs font-medium uppercase tracking-[0.1em] text-accent">Compare skills</p>
+      <p class="eyebrow">Compare skills</p>
       <h1 class="h1 mt-1">Which stack is in demand?</h1>
       <p class="mt-1 text-[13px] text-ink-muted">Put 2 to 4 skills or job titles side by side in {{ place() }}.</p>
 

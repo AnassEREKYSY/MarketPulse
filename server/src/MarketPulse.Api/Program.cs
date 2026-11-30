@@ -4,7 +4,9 @@ using System.Text.RegularExpressions;
 using MarketPulse.Api;
 using MarketPulse.Application;
 using MarketPulse.Infrastructure;
+using System.IO.Compression;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.ResponseCompression;
 
 var builder = WebApplication.CreateBuilder(args);
 // HttpClient logs full request URLs at Information level, and Adzuna takes its key in the URL: keep those logs off.
@@ -26,6 +28,15 @@ builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
+// JSON answers and the JS bundle shrink 70-85% with Brotli/gzip (built into ASP.NET Core, no package).
+builder.Services.AddResponseCompression(o =>
+{
+    o.EnableForHttps = true; // only public market data, no secrets or cookies in responses
+    o.Providers.Add<BrotliCompressionProvider>();
+    o.Providers.Add<GzipCompressionProvider>();
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
+builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
 // Production serves the app and the API from one origin; CORS is only for local development.
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins((builder.Configuration["CORS_ORIGINS"] ?? "http://localhost:4200").Split(',', StringSplitOptions.RemoveEmptyEntries))
@@ -49,6 +60,7 @@ app.UseExceptionHandler(e => e.Run(async ctx =>
     await ctx.Response.WriteAsJsonAsync(new { error = message });
 }));
 
+app.UseResponseCompression();
 app.UseCors();
 app.UseDefaultFiles();
 // Hashed bundles (main-ABC123.js) are immutable; everything else, index.html included, is revalidated.

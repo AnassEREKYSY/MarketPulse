@@ -15,7 +15,7 @@ import { PanelComponent, StatComponent, StateComponent } from '../shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="text-2xs font-medium uppercase tracking-[0.1em] text-accent">Salary explorer</p>
+      <p class="eyebrow">Salary explorer</p>
       <h1 class="h1 mt-1">What does {{ state.scope().what || 'a job' }} pay<span class="text-ink-faint"> in {{ place() }}</span>?</h1>
 
       @if (data.error()) {
