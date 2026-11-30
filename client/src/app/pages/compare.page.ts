@@ -19,8 +19,7 @@ const PRESETS = [['.NET', 'Java', 'Node.js', 'Python'], ['React', 'Angular', 'Vu
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="eyebrow">Compare skills</p>
-      <h1 class="h1 mt-1">Which stack is in demand?</h1>
+          <h1 class="h1">Which stack is in demand?</h1>
       <p class="mt-1 text-[13px] text-ink-muted">Put 2 to 4 skills or job titles side by side in {{ place() }}.</p>
 
       <div class="panel mt-5 p-4">
@@ -49,7 +48,7 @@ const PRESETS = [['.NET', 'Java', 'Node.js', 'Python'], ['React', 'Angular', 'Vu
         @let d = data.value();
         <section class="panel mt-4 overflow-x-auto" aria-label="Comparison table">
           <table class="w-full min-w-[720px] text-[13px]" data-testid="compare-table">
-            <thead><tr class="border-b border-line/[0.06] text-left text-2xs uppercase tracking-wider text-ink-faint">
+            <thead><tr class="border-b border-line/[0.06] text-left text-2xs text-ink-faint">
               <th class="px-4 py-2.5 font-medium">Skill</th><th class="px-4 py-2.5 text-right font-medium">Open jobs</th><th class="px-4 py-2.5 text-right font-medium">Median salary</th>
               <th class="px-4 py-2.5 text-right font-medium">Middle 50%</th><th class="px-4 py-2.5 text-right font-medium">Remote</th><th class="px-4 py-2.5 text-right font-medium">Hybrid</th><th class="px-4 py-2.5 font-medium">Top region</th><th class="px-4 py-2.5 font-medium">Top recruiter</th></tr></thead>
             <tbody>

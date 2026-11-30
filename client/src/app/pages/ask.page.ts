@@ -28,8 +28,7 @@ function lines(text: string): Line[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page flex min-h-[calc(100dvh-140px)] flex-col py-6 lg:min-h-[calc(100dvh-57px)]">
-      <p class="eyebrow">Ask the market</p>
-      <h1 class="h1 mt-1">Ask anything about jobs, skills and salaries</h1>
+          <h1 class="h1">Ask anything about jobs, skills and salaries</h1>
       <p class="mt-1 max-w-2xl text-[13px] text-ink-muted">
         Answers come from live job ads, through the same data as the other screens. Each answer links to the screens it used.
       </p>
@@ -37,7 +36,7 @@ function lines(text: string): Line[] {
       <div class="mt-5 flex flex-1 flex-col gap-3" aria-live="polite" data-testid="conversation">
         @if (!turns().length) {
           <div class="panel p-4">
-            <p class="text-2xs font-medium uppercase tracking-[0.08em] text-ink-faint">Try</p>
+            <p class="text-2xs font-medium text-ink-faint">Try</p>
             <div class="mt-3 flex flex-wrap gap-2">
               @for (s of suggestions(); track s) {
                 <button type="button" class="chip h-auto py-1.5 text-left" (click)="send(s)" data-testid="suggestion">{{ s }}</button>

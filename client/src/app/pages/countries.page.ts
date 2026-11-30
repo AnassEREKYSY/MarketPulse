@@ -16,8 +16,7 @@ const DEFAULT = ['fr', 'gb', 'de', 'nl', 'us', 'ca'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="eyebrow">Countries</p>
-      <h1 class="h1 mt-1">Where is {{ state.scope().what || 'the market' }} strongest?</h1>
+          <h1 class="h1">Where is {{ state.scope().what || 'the market' }} strongest?</h1>
       <p class="mt-1 text-[13px] text-ink-muted">Pick 2 to 6 of the 19 markets Adzuna covers. Salaries are converted to euros to compare them.</p>
 
       <div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Countries to compare">
@@ -36,7 +35,7 @@ const DEFAULT = ['fr', 'gb', 'de', 'nl', 'us', 'ca'];
         @let d = data.value();
         <section class="panel mt-4 overflow-x-auto" aria-label="Countries table">
           <table class="w-full min-w-[760px] text-[13px]" data-testid="countries-table">
-            <thead><tr class="text-left text-2xs uppercase tracking-wider text-ink-faint">
+            <thead><tr class="text-left text-2xs text-ink-faint">
               <th class="px-4 py-2.5 font-medium">Country</th><th class="px-4 py-2.5 text-right font-medium">Open jobs</th><th class="px-4 py-2.5 text-right font-medium">Median (local)</th>
               <th class="px-4 py-2.5 text-right font-medium">Median in €</th><th class="px-4 py-2.5 text-right font-medium">Average in €</th><th class="px-4 py-2.5 text-right font-medium">Remote</th><th class="px-4 py-2.5 font-medium">Busiest region</th></tr></thead>
             <tbody>

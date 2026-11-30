@@ -19,21 +19,20 @@ import { PanelComponent, StatComponent, StateComponent } from '../shared/ui';
     <div class="page py-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="eyebrow">Market overview</p>
-          <h1 class="h1 mt-1">{{ title() }}</h1>
+          <h1 class="h1">{{ title() }}</h1>
         </div>
-        <p class="hint inline-flex items-center gap-2 rounded-full border border-line/[0.1] bg-surface/60 px-3 py-1 backdrop-blur"><span class="live-dot"></span> Live ads from Adzuna · refreshed every few hours</p>
+        <p class="hint">Live ads from Adzuna, updated every few hours</p>
       </div>
 
       @if (data.error()) {
         <app-state class="mt-6" tone="error" icon="ban" title="Could not load this market" [text]="err()" action="Try again" (act)="data.reload()" />
       } @else {
         @let d = data.value();
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="kpis">
-          <app-stat label="Open jobs" icon="briefcase" [value]="d ? count(d.totalJobs) : '–'" [note]="d ? 'matching ads right now' : null" [loading]="data.isLoading()" />
-          <app-stat label="New this week" icon="trending" [value]="d ? count(d.newThisWeek) : '–'" [note]="d && d.totalJobs ? pct(d.newThisWeek / d.totalJobs * 100) + ' of open jobs' : null" [loading]="data.isLoading()" />
-          <app-stat label="Median salary" icon="coins" [value]="d ? money(d.salary.median, d.currency) : '–'" [note]="d && d.salary.p25 ? money(d.salary.p25, d.currency) + ' – ' + money(d.salary.p75, d.currency) + ' middle 50%' : null" [loading]="data.isLoading()" />
-          <app-stat label="Remote" icon="globe" [ring]="d ? d.remotePercent : null" [value]="d ? pct(d.remotePercent) : '–'" [note]="d ? pct(d.hybridPercent) + ' hybrid · of ' + d.sampleSize + ' top ads' : null" [loading]="data.isLoading()" />
+        <div class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line/[0.12] bg-line/[0.1] lg:grid-cols-4" data-testid="kpis">
+          <app-stat label="Open jobs" [value]="d ? count(d.totalJobs) : '–'" [note]="d ? 'matching ads right now' : null" [loading]="data.isLoading()" />
+          <app-stat label="New this week" [value]="d ? count(d.newThisWeek) : '–'" [note]="d && d.totalJobs ? pct(d.newThisWeek / d.totalJobs * 100) + ' of open jobs' : null" [loading]="data.isLoading()" />
+          <app-stat label="Median salary" [value]="d ? money(d.salary.median, d.currency) : '–'" [note]="d && d.salary.p25 ? money(d.salary.p25, d.currency) + ' – ' + money(d.salary.p75, d.currency) + ' middle 50%' : null" [loading]="data.isLoading()" />
+          <app-stat label="Remote" [value]="d ? pct(d.remotePercent) : '–'" [note]="d ? pct(d.hybridPercent) + ' hybrid · of ' + d.sampleSize + ' top ads' : null" [loading]="data.isLoading()" />
         </div>
 
         @if (d && d.totalJobs === 0) {
@@ -86,7 +85,7 @@ export class OverviewPage {
 
   title = computed(() => {
     const s = this.state.scope(); const c = this.state.country()?.name ?? s.country.toUpperCase();
-    return `${s.what || 'All jobs'} · ${s.where ? s.where + ', ' : ''}${c}`;
+    return `${s.what ? s.what + ' jobs' : 'All jobs'} in ${s.where ? s.where + ', ' : ''}${c}`;
   });
   err = computed(() => errorText(this.data.error()));
   companies = computed<BarItem[]>(() => {
