@@ -14,8 +14,7 @@ import { PanelComponent, StateComponent } from '../shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="eyebrow">Map</p>
-      <h1 class="h1 mt-1">Where the {{ state.scope().what || '' }} jobs are<span class="text-ink-faint"> · {{ state.country()?.name ?? '' }}</span></h1>
+          <h1 class="h1">Where the {{ state.scope().what || '' }} jobs are<span> · {{ state.country()?.name ?? '' }}</span></h1>
 
       @if (data.error()) {
         <app-state class="mt-6" tone="error" icon="ban" title="Could not load the map" [text]="err()" action="Try again" (act)="data.reload()" />
@@ -55,7 +54,7 @@ export class MapPage implements OnDestroy {
       this.leaflet = ((mod as unknown as { default?: typeof L }).default ?? mod) as typeof L;
       const Lf = this.leaflet;
       this.map = Lf.map(this.el().nativeElement, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, worldCopyJump: true }).setView([46.6, 2.4], 5);
-      Lf.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      Lf.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
         maxZoom: 18, subdomains: 'abcd',
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
       }).addTo(this.map);
@@ -71,7 +70,7 @@ export class MapPage implements OnDestroy {
     const max = Math.max(1, ...d.points.map(p => p.count));
     for (const p of d.points) {
       Lf.circleMarker([p.latitude, p.longitude], {
-        radius: 5 + Math.sqrt(p.count / max) * 20, color: '#22D3EE', weight: 1.5, opacity: 0.9, fillColor: '#22D3EE', fillOpacity: 0.28,
+        radius: 5 + Math.sqrt(p.count / max) * 20, color: '#FFFFFF', weight: 1.5, fillColor: '#1E7A52', fillOpacity: 0.7,
       }).bindTooltip(`<b>${esc(p.name)}</b><br>${p.count} ads${p.medianSalary ? ' · median ' + money(p.medianSalary, d.currency) : ''}`, { direction: 'top' })
         .addTo(this.layer);
     }

@@ -15,12 +15,12 @@ export interface RangeRow { label: string; s: SalarySummary; note?: string; }
           <span class="truncate" [class.text-ink]="hover() === i" [class.text-ink-muted]="hover() !== i">{{ r.label }}</span>
           <div class="relative h-6" role="img" [attr.aria-label]="r.label + ': ' + describe(r.s)">
             @if (r.s.median) {
-              <div class="absolute top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-accent-2/20 via-line/40 to-accent/20" [style.left.%]="x(r.s.p10 ?? r.s.p25 ?? r.s.median)" [style.width.%]="x(r.s.p90 ?? r.s.p75 ?? r.s.median) - x(r.s.p10 ?? r.s.p25 ?? r.s.median)"></div>
-              <div class="bar-h grow-x absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full transition-[filter]" [class.brightness-125]="hover() === i" [style.left.%]="x(r.s.p25 ?? r.s.median)" [style.width.%]="Math.max(0.8, x(r.s.p75 ?? r.s.median) - x(r.s.p25 ?? r.s.median))"></div>
-              <div class="absolute top-1/2 h-5 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-surface shadow-[0_0_10px_rgba(236,242,255,0.8)]" [style.left.%]="x(r.s.median)"></div>
+              <div class="absolute top-1/2 h-px -translate-y-1/2 bg-line/40" [style.left.%]="x(r.s.p10 ?? r.s.p25 ?? r.s.median)" [style.width.%]="x(r.s.p90 ?? r.s.p75 ?? r.s.median) - x(r.s.p10 ?? r.s.p25 ?? r.s.median)"></div>
+              <div class="absolute top-1/2 h-3 -translate-y-1/2 rounded-[4px] transition-colors" [class]="hover() === i ? 'bg-accent-hover' : 'bg-accent/80'" [style.left.%]="x(r.s.p25 ?? r.s.median)" [style.width.%]="Math.max(0.8, x(r.s.p75 ?? r.s.median) - x(r.s.p25 ?? r.s.median))"></div>
+              <div class="absolute top-1/2 h-5 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-surface" [style.left.%]="x(r.s.median)"></div>
             } @else { <span class="absolute inset-y-0 left-0 flex items-center text-[12px] text-ink-faint">No salary data</span> }
             @if (hover() === i && r.s.median) {
-              <div class="tooltip absolute bottom-full z-10 mb-1" [style.left.%]="Math.min(70, x(r.s.median))">
+              <div class="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-md border border-line/[0.12] bg-surface px-2.5 py-1.5 text-[13px] shadow-[0_4px_16px_rgba(23,32,28,0.12)]" [style.left.%]="Math.min(70, x(r.s.median))">
                 <p class="num">p10 {{ format()(r.s.p10) }} · p25 {{ format()(r.s.p25) }}</p><p class="num text-ink">median {{ format()(r.s.median) }}</p><p class="num">p75 {{ format()(r.s.p75) }} · p90 {{ format()(r.s.p90) }}</p>
               </div>
             }
@@ -35,7 +35,7 @@ export interface RangeRow { label: string; s: SalarySummary; note?: string; }
     </div>
     <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs text-ink-faint">
       <span class="inline-flex items-center gap-1.5"><span class="h-px w-4 bg-line/40"></span>10th–90th percentile</span>
-      <span class="inline-flex items-center gap-1.5"><span class="bar-h h-2 w-4 rounded-full"></span>middle 50%</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-2 w-4 rounded-sm bg-accent/80"></span>middle 50%</span>
       <span class="inline-flex items-center gap-1.5"><span class="h-3 w-[3px] rounded-full bg-ink"></span>median</span>
     </p>
   `,

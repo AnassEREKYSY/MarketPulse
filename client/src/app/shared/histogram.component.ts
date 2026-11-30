@@ -12,24 +12,19 @@ import { Bucket, SalarySummary } from '../core/models';
       <p class="py-10 text-center text-[13px] text-ink-faint">No salary data for this search.</p>
     } @else if (table()) {
       <table class="w-full text-[13px]">
-        <thead><tr class="text-left text-2xs uppercase tracking-[0.12em] text-ink-faint"><th class="pb-2 font-medium">Salary</th><th class="pb-2 text-right font-medium">Ads</th><th class="pb-2 text-right font-medium">Share</th></tr></thead>
+        <thead><tr class="text-left text-2xs text-ink-faint"><th class="pb-2 font-medium">Salary</th><th class="pb-2 text-right font-medium">Ads</th><th class="pb-2 text-right font-medium">Share</th></tr></thead>
         <tbody>@for (b of buckets(); track b.from) {
-          <tr class="border-t border-line/[0.06] transition-colors hover:bg-accent/[0.04]"><td class="py-1.5 num text-ink-muted">{{ range(b) }}</td><td class="py-1.5 text-right num">{{ fmtCount(b.count) }}</td><td class="py-1.5 text-right num text-ink-muted">{{ share(b.count) }}%</td></tr>
+          <tr class="border-t border-line/[0.06]"><td class="py-1.5 num text-ink-muted">{{ range(b) }}</td><td class="py-1.5 text-right num">{{ fmtCount(b.count) }}</td><td class="py-1.5 text-right num text-ink-muted">{{ share(b.count) }}%</td></tr>
         }</tbody>
       </table>
     } @else {
       <div class="relative">
-        <div class="pointer-events-none absolute inset-0 flex flex-col justify-between" aria-hidden="true">
-          @for (g of [0, 1, 2, 3]; track g) { <div class="border-t border-dashed border-line/[0.07]"></div> }
-        </div>
-        <div class="relative flex h-56 items-end gap-[3px]" role="img" [attr.aria-label]="label()">
+        <div class="flex h-52 items-end gap-[3px]" role="img" [attr.aria-label]="label()">
           @for (b of buckets(); track b.from; let i = $index) {
             <div class="group relative flex h-full flex-1 items-end" (mouseenter)="hover.set(i)" (mouseleave)="hover.set(null)">
-              <div class="grow-y w-full rounded-t-[5px] transition-[filter,opacity] duration-200" [class]="inMiddle(b) ? 'bar-on' : 'bar-off'"
-                   [class.brightness-125]="hover() === i" [class.opacity-60]="hover() !== null && hover() !== i"
-                   [style.animation-delay.ms]="i * 18" [style.height.%]="b.count ? Math.max(1.5, b.count / max() * 100) : 0"></div>
+              <div class="w-full rounded-t-[4px] transition-colors" [class]="inMiddle(b) ? 'bg-accent' : 'bg-accent/35'" [class.!bg-accent-hover]="hover() === i" [style.height.%]="b.count ? Math.max(1.5, b.count / max() * 100) : 0"></div>
               @if (hover() === i) {
-                <div class="tooltip absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2">
+                <div class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line/[0.12] bg-surface px-2.5 py-1.5 text-[13px] shadow-[0_4px_16px_rgba(23,32,28,0.12)]">
                   <p class="num text-ink">{{ range(b) }}</p><p class="num text-ink-muted">{{ fmtCount(b.count) }} ads · {{ share(b.count) }}%</p>
                 </div>
               }
@@ -37,15 +32,15 @@ import { Bucket, SalarySummary } from '../core/models';
           }
         </div>
         @if (summary()?.median; as m) {
-          <div class="pointer-events-none absolute inset-y-0 w-px bg-gradient-to-b from-ink via-ink/60 to-transparent shadow-[0_0_10px_rgba(236,242,255,0.6)]" [style.left.%]="pos(m)">
-            <span class="num absolute -top-2 left-2 whitespace-nowrap rounded-full border border-line/20 bg-bg/80 px-2 py-0.5 text-2xs text-ink backdrop-blur">median {{ fmt(m) }}</span>
+          <div class="pointer-events-none absolute inset-y-0 border-l-2 border-mark" [style.left.%]="pos(m)">
+            <span class="num absolute -top-1 left-1.5 whitespace-nowrap rounded bg-surface/90 px-1 text-[12px] font-semibold text-ink">Median {{ fmt(m) }}</span>
           </div>
         }
       </div>
       <div class="mt-2 flex gap-[3px] text-2xs text-ink-faint">
         @for (b of buckets(); track b.from; let i = $index) { <span class="num flex-1 truncate text-center">{{ i % step() === 0 ? fmt(b.from) : '' }}</span> }
       </div>
-      <p class="mt-3 flex items-center gap-2 text-2xs text-ink-faint"><span class="bar-on inline-block h-2 w-3 rounded-sm"></span> middle 50% of ads <span class="bar-off ml-2 inline-block h-2 w-3 rounded-sm"></span> others <span class="ml-2 inline-block h-3 w-px bg-ink"></span> median</p>
+      <p class="mt-3 flex items-center gap-2 text-2xs text-ink-faint"><span class="inline-block h-2 w-3 rounded-sm bg-accent"></span> middle 50% of ads <span class="ml-2 inline-block h-2 w-3 rounded-sm bg-accent/35"></span> others <span class="ml-2 inline-block h-3 w-0.5 bg-mark"></span> median</p>
     }
   `,
 })

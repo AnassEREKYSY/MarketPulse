@@ -15,14 +15,13 @@ import { PanelComponent, StatComponent, StateComponent } from '../shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page py-6">
-      <p class="eyebrow">Salary explorer</p>
-      <h1 class="h1 mt-1">What does {{ state.scope().what || 'a job' }} pay<span class="text-ink-faint"> in {{ place() }}</span>?</h1>
+          <h1 class="h1">What does {{ state.scope().what || 'a job' }} pay<span> in {{ place() }}</span>?</h1>
 
       @if (data.error()) {
         <app-state class="mt-6" tone="error" icon="ban" title="Could not load salaries" [text]="err()" action="Try again" (act)="data.reload()" />
       } @else {
         @let d = data.value();
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="percentiles">
+        <div class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line/[0.12] bg-line/[0.1] lg:grid-cols-4" data-testid="percentiles">
           <app-stat label="Entry (25th pct.)" [value]="d ? money(d.summary.p25, d.currency) : '–'" [note]="d ? 'a quarter of ads pay less' : null" [loading]="data.isLoading()" />
           <app-stat label="Median" [value]="d ? money(d.summary.median, d.currency) : '–'" [note]="d && d.summary.mean ? 'average ' + money(d.summary.mean, d.currency) : null" [loading]="data.isLoading()" />
           <app-stat label="Experienced (75th)" [value]="d ? money(d.summary.p75, d.currency) : '–'" [note]="d ? 'a quarter of ads pay more' : null" [loading]="data.isLoading()" />
